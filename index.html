@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InmoCloud - Gestión Inmobiliaria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a4d2e;
+            --primary-light: #2d7a4f;
+            --accent: #d4af37;
+            --bg: #faf8f3;
+            --card: #ffffff;
+            --text: #2c3e2e;
+            --text-light: #6b7d6f;
+            --border: #e5e2d8;
+            --danger: #c94040;
+            --success: #2d7a4f;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #faf8f3 0%, #f0ede3 100%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: var(--card);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(26, 77, 46, 0.08);
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3em;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: var(--card);
+            padding: 10px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 25px;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .tab:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 77, 46, 0.2);
+        }
+
+        .content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95em;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--bg);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        button:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(26, 77, 46, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: #e0bd4a;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #d95555;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .client-card {
+            background: linear-gradient(135deg, var(--card) 0%, #f9f7f2 100%);
+            border-left: 4px solid var(--primary);
+        }
+
+        .client-card h3 {
+            font-family: 'Crimson Pro', serif;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .client-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            font-size: 0.95em;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text);
+            min-width: 80px;
+        }
+
+        .visit-card {
+            background: linear-gradient(135deg, #fff9e6 0%, var(--card) 100%);
+            border-left: 4px solid var(--accent);
+        }
+
+        .visit-card.upcoming {
+            border-left-color: var(--success);
+            background: linear-gradient(135deg, #e8f5e9 0%, var(--card) 100%);
+        }
+
+        .visit-card.past {
+            opacity: 0.7;
+        }
+
+        .visit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .visit-date {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.4em;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-upcoming {
+            background: var(--success);
+            color: white;
+        }
+
+        .status-past {
+            background: var(--text-light);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .button-group button {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.9em;
+            min-width: 100px;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .storage-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            background: var(--card);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .storage-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3em;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .drive-section {
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #e3f2fd 0%, var(--card) 100%);
+            border-left: 4px solid #1976d2;
+        }
+
+        .drive-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border: 1px solid #90caf9;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #1565c0;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .grid { grid-template-columns: 1fr; }
+            .tabs { flex-direction: column; }
+            header { padding: 20px; }
+            .button-group { flex-direction: column; }
+            .button-group button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏡 InmoCloud</h1>
+            <p class="subtitle">Gestión Inmobiliaria con Respaldo en Google Drive</p>
+        </header>
+
+        <div class="storage-indicator">
+            <div class="storage-dot"></div>
+            <span id="storageStatus">✓ Guardado en tu dispositivo</span>
+        </div>
+
+        <div class="alert-info">
+            <span style="font-size: 1.5em;">💡</span>
+            <div>
+                <strong>Importante:</strong> Tus datos se guardan en este dispositivo. Para sincronizar entre tu iPhone y computadora, usa los botones de exportar/importar con Google Drive.
+            </div>
+        </div>
+
+        <div class="card drive-section">
+            <h3 style="font-family: 'Crimson Pro', serif; color: #1976d2; margin-bottom: 15px;">
+                ☁️ Sincronización con Google Drive
+            </h3>
+            <p style="color: var(--text-light); margin-bottom: 20px;">
+                Exporta tus datos regularmente a Google Drive para tener respaldos seguros y poder acceder desde cualquier dispositivo.
+            </p>
+            <div class="drive-buttons">
+                <button onclick="exportToGoogleDrive()" class="btn-secondary">
+                    📤 Exportar a Drive
+                </button>
+                <button onclick="importBackup()">
+                    📥 Importar desde Drive
+                </button>
+                <button onclick="autoBackup()" style="background: #1976d2;">
+                    🔄 Respaldo Automático
+                </button>
+                <button onclick="showDriveInstructions()" style="background: #7c4dff; color: white;">
+                    📖 Cómo Sincronizar
+                </button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalClients">0</div>
+                <div class="stat-label">Clientes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalVisits">0</div>
+                <div class="stat-label">Visitas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="upcomingVisits">0</div>
+                <div class="stat-label">Próximas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="lastBackup">Nunca</div>
+                <div class="stat-label">Último Respaldo</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('clients')">👥 Clientes</button>
+            <button class="tab" onclick="switchTab('visits')">📅 Visitas</button>
+            <button class="tab" onclick="switchTab('add-client')">➕ Nuevo Cliente</button>
+            <button class="tab" onclick="switchTab('add-visit')">🗓️ Agendar Visita</button>
+        </div>
+
+        <div id="clients" class="content active">
+            <div id="clientsList" class="grid"></div>
+        </div>
+
+        <div id="visits" class="content">
+            <div id="visitsList" class="grid"></div>
+        </div>
+
+        <div id="add-client" class="content">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h2 style="font-family: 'Crimson Pro', serif; margin-bottom: 25px; color: var(--primary);">Registrar Nuevo Cliente</h2>
+                <form id="clientForm">
+                    <div class="form-group">
+                        <label>Nombre completo *</label>
+                        <input type="text" id="clientName" required placeholder="Ej: María García López">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono *</label>
+                        <input type="tel" id="clientPhone" required placeholder="Ej: +34 600 123 456">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="clientEmail" placeholder="maria@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>¿Qué busca? *</label>
+                        <textarea id="clientNeeds" required placeholder="Ej: Piso de 3 habitaciones, terraza, zona tranquila"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>¿Dónde? *</label>
+                        <input type="text" id="clientLocation" required placeholder="Ej: Barcelona - Gracia, Eixample">
+                    </div>
+                    <div class="form-group">
+                        <label>Presupuesto</label>
+                        <input type="text" id="clientBudget" placeholder="Ej: 250.000 - 300.000€">
+                    </div>
+                    <button type="submit">Guardar Cliente</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="add-visit" class="content">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h2 style="font-family: 'Crimson Pro', serif; margin-bottom: 25px; color: var(--primary);">Agendar Nueva Visita</h2>
+                <form id="visitForm">
+                    <div class="form-group">
+                        <label>Cliente *</label>
+                        <select id="visitClient" required>
+                            <option value="">Seleccionar cliente...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha y hora *</label>
+                        <input type="datetime-local" id="visitDateTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección de la propiedad *</label>
+                        <input type="text" id="visitAddress" required placeholder="Ej: Calle Gran Vía 45, 3º A">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de propiedad</label>
+                        <select id="visitPropertyType">
+                            <option value="piso">Piso</option>
+                            <option value="casa">Casa</option>
+                            <option value="apartamento">Apartamento</option>
+                            <option value="local">Local</option>
+                            <option value="oficina">Oficina</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Notas</label>
+                        <textarea id="visitNotes" placeholder="Detalles importantes sobre la visita..."></textarea>
+                    </div>
+                    <button type="submit">Agendar Visita</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de almacenamiento localStorage
+        class StorageManager {
+            saveClients(clients) {
+                localStorage.setItem('inmocloud_clients', JSON.stringify(clients));
+                this.updateLastSave();
+            }
+
+            loadClients() {
+                const data = localStorage.getItem('inmocloud_clients');
+                return data ? JSON.parse(data) : [];
+            }
+
+            saveVisits(visits) {
+                localStorage.setItem('inmocloud_visits', JSON.stringify(visits));
+                this.updateLastSave();
+            }
+
+            loadVisits() {
+                const data = localStorage.getItem('inmocloud_visits');
+                return data ? JSON.parse(data) : [];
+            }
+
+            updateLastSave() {
+                localStorage.setItem('inmocloud_last_save', new Date().toISOString());
+            }
+
+            getLastSave() {
+                return localStorage.getItem('inmocloud_last_save');
+            }
+
+            getLastBackup() {
+                return localStorage.getItem('inmocloud_last_backup');
+            }
+
+            setLastBackup() {
+                localStorage.setItem('inmocloud_last_backup', new Date().toISOString());
+            }
+        }
+
+        const storage = new StorageManager();
+        let clients = [];
+        let visits = [];
+
+        // Cargar datos al iniciar
+        function init() {
+            clients = storage.loadClients();
+            visits = storage.loadVisits();
+            renderClients();
+            renderVisits();
+            updateStats();
+            updateClientSelect();
+            checkUpcomingVisits();
+            updateLastBackupDisplay();
+            setInterval(checkUpcomingVisits, 60000);
+        }
+
+        // Cambiar entre pestañas
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Guardar cliente
+        document.getElementById('clientForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newClient = {
+                id: Date.now().toString(),
+                name: document.getElementById('clientName').value,
+                phone: document.getElementById('clientPhone').value,
+                email: document.getElementById('clientEmail').value,
+                needs: document.getElementById('clientNeeds').value,
+                location: document.getElementById('clientLocation').value,
+                budget: document.getElementById('clientBudget').value,
+                createdAt: new Date().toISOString()
+            };
+
+            clients.push(newClient);
+            storage.saveClients(clients);
+            
+            showNotification('✓ Cliente guardado exitosamente');
+            document.getElementById('clientForm').reset();
+            renderClients();
+            updateStats();
+            updateClientSelect();
+            switchTab('clients');
+            document.querySelector('.tab').classList.add('active');
+        });
+
+        // Guardar visita
+        document.getElementById('visitForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newVisit = {
+                id: Date.now().toString(),
+                clientId: document.getElementById('visitClient').value,
+                dateTime: document.getElementById('visitDateTime').value,
+                address: document.getElementById('visitAddress').value,
+                propertyType: document.getElementById('visitPropertyType').value,
+                notes: document.getElementById('visitNotes').value,
+                createdAt: new Date().toISOString(),
+                notified: false
+            };
+
+            visits.push(newVisit);
+            storage.saveVisits(visits);
+            
+            showNotification('✓ Visita agendada exitosamente');
+            document.getElementById('visitForm').reset();
+            renderVisits();
+            updateStats();
+            
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+            
+            switchTab('visits');
+            document.querySelectorAll('.tab')[1].classList.add('active');
+        });
+
+        // Renderizar clientes
+        function renderClients() {
+            const container = document.getElementById('clientsList');
+            
+            if (clients.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Sin clientes registrados</h3>
+                        <p>Comienza agregando tu primer cliente</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = clients.map(client => `
+                <div class="card client-card">
+                    <h3>${client.name}</h3>
+                    <div class="client-info">
+                        <div class="info-row">
+                            <span class="info-label">📞 Teléfono:</span>
+                            <span><a href="tel:${client.phone}">${client.phone}</a></span>
+                        </div>
+                        ${client.email ? `
+                        <div class="info-row">
+                            <span class="info-label">✉️ Email:</span>
+                            <span><a href="mailto:${client.email}">${client.email}</a></span>
+                        </div>
+                        ` : ''}
+                        <div class="info-row">
+                            <span class="info-label">🔍 Busca:</span>
+                            <span>${client.needs}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">📍 Zona:</span>
+                            <span>${client.location}</span>
+                        </div>
+                        ${client.budget ? `
+                        <div class="info-row">
+                            <span class="info-label">💰 Presupuesto:</span>
+                            <span>${client.budget}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-secondary btn-small" onclick="editClient('${client.id}')">✏️ Editar</button>
+                        <button class="btn-danger btn-small" onclick="deleteClient('${client.id}')">🗑️ Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Renderizar visitas
+        function renderVisits() {
+            const container = document.getElementById('visitsList');
+            
+            if (visits.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Sin visitas agendadas</h3>
+                        <p>Agenda tu primera visita</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sortedVisits = [...visits].sort((a, b) => 
+                new Date(b.dateTime) - new Date(a.dateTime)
+            );
+
+            container.innerHTML = sortedVisits.map(visit => {
+                const client = clients.find(c => c.id === visit.clientId);
+                const visitDate = new Date(visit.dateTime);
+                const isPast = visitDate < new Date();
+
+                return `
+                    <div class="card visit-card ${isPast ? 'past' : 'upcoming'}">
+                        <div class="visit-header">
+                            <div class="visit-date">
+                                ${formatDate(visitDate)}
+                            </div>
+                            <span class="status-badge ${isPast ? 'status-past' : 'status-upcoming'}">
+                                ${isPast ? 'Pasada' : 'Próxima'}
+                            </span>
+                        </div>
+                        <div class="client-info">
+                            <div class="info-row">
+                                <span class="info-label">👤 Cliente:</span>
+                                <span>${client ? client.name : 'Desconocido'}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">📞 Teléfono:</span>
+                                <span><a href="tel:${client ? client.phone : ''}">${client ? client.phone : '-'}</a></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">🏠 Dirección:</span>
+                                <span>${visit.address}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">🏗️ Tipo:</span>
+                                <span>${visit.propertyType}</span>
+                            </div>
+                            ${visit.notes ? `
+                            <div class="info-row">
+                                <span class="info-label">📝 Notas:</span>
+                                <span>${visit.notes}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        <div class="button-group">
+                            <button class="btn-secondary btn-small" onclick="shareVisit('${visit.id}')">📤 Compartir</button>
+                            <button class="btn-secondary btn-small" onclick="addToCalendar('${visit.id}')">📅 Calendario</button>
+                            <button class="btn-danger btn-small" onclick="deleteVisit('${visit.id}')">🗑️ Eliminar</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Formatear fecha
+        function formatDate(date) {
+            const options = { 
+                weekday: 'short', 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            return date.toLocaleDateString('es-ES', options);
+        }
+
+        // Actualizar estadísticas
+        function updateStats() {
+            document.getElementById('totalClients').textContent = clients.length;
+            document.getElementById('totalVisits').textContent = visits.length;
+            
+            const upcoming = visits.filter(v => new Date(v.dateTime) > new Date()).length;
+            document.getElementById('upcomingVisits').textContent = upcoming;
+        }
+
+        // Actualizar selector de clientes
+        function updateClientSelect() {
+            const select = document.getElementById('visitClient');
+            select.innerHTML = '<option value="">Seleccionar cliente...</option>' + 
+                clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        }
+
+        // Verificar visitas próximas
+        function checkUpcomingVisits() {
+            const now = new Date();
+            const oneHourLater = new Date(now.getTime() + 60 * 60 * 1000);
+
+            visits.forEach(visit => {
+                const visitDate = new Date(visit.dateTime);
+                
+                if (visitDate > now && visitDate <= oneHourLater && !visit.notified) {
+                    const client = clients.find(c => c.id === visit.clientId);
+                    
+                    if ('Notification' in window && Notification.permission === 'granted') {
+                        new Notification('🏡 Recordatorio de Visita', {
+                            body: `Visita con ${client?.name || 'cliente'} en ${visit.address} a las ${formatDate(visitDate)}`,
+                            icon: '🏡',
+                            tag: visit.id
+                        });
+                    }
+                    
+                    visit.notified = true;
+                    storage.saveVisits(visits);
+                }
+            });
+        }
+
+        // Eliminar cliente
+        function deleteClient(id) {
+            if (!confirm('¿Estás seguro de eliminar este cliente?')) return;
+            
+            clients = clients.filter(c => c.id !== id);
+            storage.saveClients(clients);
+            renderClients();
+            updateStats();
+            updateClientSelect();
+            showNotification('Cliente eliminado');
+        }
+
+        // Eliminar visita
+        function deleteVisit(id) {
+            if (!confirm('¿Estás seguro de eliminar esta visita?')) return;
+            
+            visits = visits.filter(v => v.id !== id);
+            storage.saveVisits(visits);
+            renderVisits();
+            updateStats();
+            showNotification('Visita eliminada');
+        }
+
+        // Compartir visita
+        function shareVisit(id) {
+            const visit = visits.find(v => v.id === id);
+            const client = clients.find(c => c.id === visit.clientId);
+            const visitDate = new Date(visit.dateTime);
+            
+            const text = `📅 Visita Inmobiliaria
+👤 Cliente: ${client?.name || 'Desconocido'}
+📞 Teléfono: ${client?.phone || '-'}
+🏠 Dirección: ${visit.address}
+📆 Fecha: ${formatDate(visitDate)}
+🏗️ Tipo: ${visit.propertyType}
+${visit.notes ? `📝 Notas: ${visit.notes}` : ''}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Visita Inmobiliaria',
+                    text: text
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(text);
+                showNotification('✓ Información copiada al portapapeles');
+            }
+        }
+
+        // Agregar al calendario
+        function addToCalendar(id) {
+            const visit = visits.find(v => v.id === id);
+            const client = clients.find(c => c.id === visit.clientId);
+            const visitDate = new Date(visit.dateTime);
+            
+            const title = `Visita: ${visit.address}`;
+            const description = `Cliente: ${client?.name || 'Desconocido'}
+Teléfono: ${client?.phone || '-'}
+Tipo: ${visit.propertyType}
+${visit.notes ? `Notas: ${visit.notes}` : ''}`;
+            
+            const startDate = visitDate.toISOString().replace(/-|:|\.\d+/g, '');
+            const endDate = new Date(visitDate.getTime() + 60 * 60 * 1000).toISOString().replace(/-|:|\.\d+/g, '');
+            
+            const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startDate}/${endDate}&details=${encodeURIComponent(description)}&location=${encodeURIComponent(visit.address)}`;
+            
+            window.open(calendarUrl, '_blank');
+        }
+
+        // Editar cliente
+        function editClient(id) {
+            const client = clients.find(c => c.id === id);
+            if (!client) return;
+            
+            document.getElementById('clientName').value = client.name;
+            document.getElementById('clientPhone').value = client.phone;
+            document.getElementById('clientEmail').value = client.email || '';
+            document.getElementById('clientNeeds').value = client.needs;
+            document.getElementById('clientLocation').value = client.location;
+            document.getElementById('clientBudget').value = client.budget || '';
+            
+            switchTab('add-client');
+            document.querySelectorAll('.tab')[2].classList.add('active');
+            
+            clients = clients.filter(c => c.id !== id);
+        }
+
+        // Exportar a Google Drive
+        function exportToGoogleDrive() {
+            const exportData = {
+                version: '1.0',
+                exportDate: new Date().toISOString(),
+                clients: clients,
+                visits: visits,
+                stats: {
+                    totalClients: clients.length,
+                    totalVisits: visits.length,
+                    upcomingVisits: visits.filter(v => new Date(v.dateTime) > new Date()).length
+                }
+            };
+
+            const jsonContent = JSON.stringify(exportData, null, 2);
+            const blob = new Blob([jsonContent], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `InmoCloud_Backup_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            storage.setLastBackup();
+            updateLastBackupDisplay();
+            
+            showNotification('✓ Respaldo descargado. Súbelo a Google Drive para guardar en la nube.');
+        }
+
+        // Importar respaldo
+        function importBackup() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        
+                        if (confirm(`¿Importar respaldo de ${new Date(data.exportDate).toLocaleDateString()}?\n\n` +
+                                  `Clientes: ${data.clients.length}\n` +
+                                  `Visitas: ${data.visits.length}\n\n` +
+                                  `Esto reemplazará tus datos actuales.`)) {
+                            
+                            clients = data.clients;
+                            visits = data.visits;
+                            
+                            storage.saveClients(clients);
+                            storage.saveVisits(visits);
+                            
+                            renderClients();
+                            renderVisits();
+                            updateStats();
+                            updateClientSelect();
+                            
+                            showNotification('✓ Respaldo importado exitosamente');
+                        }
+                    } catch (error) {
+                        alert('❌ Error al importar: Archivo inválido');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        // Respaldo automático
+        function autoBackup() {
+            const lastBackup = storage.getLastBackup();
+            const now = new Date();
+            
+            let shouldBackup = false;
+            let message = '';
+            
+            if (!lastBackup) {
+                shouldBackup = true;
+                message = 'No tienes respaldos previos. ¿Crear uno ahora?';
+            } else {
+                const lastBackupDate = new Date(lastBackup);
+                const daysSinceBackup = Math.floor((now - lastBackupDate) / (1000 * 60 * 60 * 24));
+                
+                if (daysSinceBackup >= 7) {
+                    shouldBackup = true;
+                    message = `Han pasado ${daysSinceBackup} días desde tu último respaldo. ¿Crear uno ahora?`;
+                } else {
+                    message = `Tu último respaldo fue hace ${daysSinceBackup} días. ¿Crear uno nuevo de todos modos?`;
+                    shouldBackup = confirm(message);
+                }
+            }
+            
+            if (shouldBackup || confirm(message)) {
+                exportToGoogleDrive();
+            } else {
+                showNotification('Tu respaldo está actualizado 👍');
+            }
+        }
+
+        // Mostrar instrucciones de Google Drive
+        function showDriveInstructions() {
+            const instructions = `
+🔄 CÓMO SINCRONIZAR CON GOOGLE DRIVE
+
+📤 EXPORTAR (iPhone → Drive):
+1. Haz clic en "📤 Exportar a Drive"
+2. Se descarga un archivo JSON
+3. Ve a drive.google.com en tu navegador
+4. Sube el archivo a una carpeta "InmoCloud"
+
+📥 IMPORTAR (Drive → iPhone):
+1. Abre drive.google.com
+2. Descarga el archivo de respaldo
+3. En la app, haz clic en "📥 Importar desde Drive"
+4. Selecciona el archivo descargado
+
+💡 CONSEJOS:
+• Exporta cada semana o después de cambios importantes
+• Mantén varios respaldos con fechas diferentes
+• Usa el mismo archivo para sincronizar entre dispositivos
+
+🔄 FLUJO ENTRE DISPOSITIVOS:
+iPhone → Exportar → Drive → Importar → Computadora
+Computadora → Exportar → Drive → Importar → iPhone
+
+🔐 SEGURIDAD:
+• Los archivos están en TU Google Drive
+• Solo tú tienes acceso
+• Puedes cifrarlos si quieres más seguridad
+            `.trim();
+            
+            alert(instructions);
+        }
+
+        // Actualizar display del último respaldo
+        function updateLastBackupDisplay() {
+            const lastBackup = storage.getLastBackup();
+            const display = document.getElementById('lastBackup');
+            
+            if (!lastBackup) {
+                display.textContent = 'Nunca';
+                return;
+            }
+            
+            const date = new Date(lastBackup);
+            const now = new Date();
+            const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) {
+                display.textContent = 'Hoy';
+            } else if (diffDays === 1) {
+                display.textContent = 'Ayer';
+            } else if (diffDays < 7) {
+                display.textContent = `${diffDays}d`;
+            } else {
+                display.textContent = `${Math.floor(diffDays / 7)}sem`;
+            }
+        }
+
+        // Mostrar notificación
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        // Solicitar permisos de notificación
+        window.addEventListener('load', () => {
+            if ('Notification' in window && Notification.permission === 'default') {
+                setTimeout(() => {
+                    Notification.requestPermission().then(permission => {
+                        if (permission === 'granted') {
+                            showNotification('✓ Notificaciones activadas para recordatorios');
+                        }
+                    });
+                }, 2000);
+            }
+        });
+
+        // Inicializar
+        init();
+    </script>
+</body>
+</html>
